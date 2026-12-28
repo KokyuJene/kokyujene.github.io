@@ -25,6 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const img = document.createElement('img');
     img.src = 'https://kokyujene.super-hiko14.com/images/hidden.webp';
     img.className = 'hidden-image';
+    img.alt = '';
     img.style.position = 'fixed';
     img.style.zIndex = '9999';
     img.style.cursor = 'pointer';
@@ -98,6 +99,16 @@ document.addEventListener("DOMContentLoaded", () => {
       const isNowDark = !document.documentElement.classList.contains('dark');
       applyTheme(isNowDark);
     });
+
+    // キーボードでも切り替えられるように
+    themeIcon.setAttribute('role', 'button');
+    themeIcon.setAttribute('tabindex', '0');
+    themeIcon.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        themeIcon.click();
+      }
+    });
   }
 
   // モバイルメニュー
@@ -113,6 +124,7 @@ document.addEventListener("DOMContentLoaded", () => {
       closeIcon.classList.add("show");
       menuIcon.setAttribute("aria-hidden", "true");
       closeIcon.setAttribute("aria-hidden", "false");
+      mobileMenu.setAttribute("aria-hidden", "false");
     }
 
     function closeMenu() {
@@ -122,6 +134,7 @@ document.addEventListener("DOMContentLoaded", () => {
       closeIcon.classList.remove("show");
       menuIcon.setAttribute("aria-hidden", "false");
       closeIcon.setAttribute("aria-hidden", "true");
+      mobileMenu.setAttribute("aria-hidden", "true");
     }
 
     menuIcon.addEventListener("click", openMenu);
@@ -135,6 +148,14 @@ document.addEventListener("DOMContentLoaded", () => {
       if (e.key === "Escape" && mobileMenu.classList.contains("active")) {
         closeMenu();
       }
+    });
+  }
+
+  // 拡大した画像をEscでも閉じる
+  const imgOverlay = document.getElementById("imgOverlay");
+  if (imgOverlay) {
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") imgOverlay.style.display = "none";
     });
   }
 
@@ -185,7 +206,9 @@ function goBack() {
     document.referrer.includes("kokyujene.github.io")
   ) {
     history.back();
-  } else {
+  } else if (location.pathname.startsWith("/members/")) {
     window.location.href = "https://kokyujene.super-hiko14.com/members/";
+  } else {
+    window.location.href = "https://kokyujene.super-hiko14.com/";
   }
 }

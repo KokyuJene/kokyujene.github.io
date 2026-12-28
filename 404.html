@@ -22,6 +22,9 @@
   <meta name="twitter:description" content="Super Hiko14がホストを運営するマインクラフト統合版サーバー『新 高級ジェネ』の公式サイト! 高級ジェネの運営メンバーやルールなどが記述されているページもあり、最新情報をお届けするニュースや、お問い合わせページ、Youtube、X、オープンチャット、Discordなどのリンクも記載!">
   <meta name="twitter:image" content="https://kokyujene.super-hiko14.com/ogp.webp">
 
+<!-- ダークテーマのちらつき防止 -->
+  <script>if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');</script>
+
 <!-- ico, etc... -->
   <link rel="icon" href="https://kokyujene.super-hiko14.com/favicon.ico" type="image/x-icon">
   <link rel="icon" href="https://kokyujene.super-hiko14.com/favicon.png" type="image/png">
@@ -50,7 +53,7 @@
 
 .top-wall-404 {
     position: relative;
-    background-image: url(404_web.webp);
+    background-image: url(/404_web.webp);
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
@@ -87,21 +90,24 @@ b {
 
 @font-face {
     font-family: 'ut';
-    src: url('https://kokyujene.super-hiko14.com/fonts/ut.ttf') format('truetype');
+    src: url('https://kokyujene.super-hiko14.com/fonts/ut.woff2') format('woff2'),
+         url('https://kokyujene.super-hiko14.com/fonts/ut.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'fm';
-    src: url('https://kokyujene.super-hiko14.com/fonts/fm.ttf') format('truetype');
+    src: url('https://kokyujene.super-hiko14.com/fonts/fm.woff2') format('woff2'),
+         url('https://kokyujene.super-hiko14.com/fonts/fm.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'mc';
-    src: url('https://kokyujene.super-hiko14.com/fonts/mc.otf') format('opentype');
+    src: url('https://kokyujene.super-hiko14.com/fonts/mc.woff2') format('woff2'),
+         url('https://kokyujene.super-hiko14.com/fonts/mc.otf') format('opentype');
     font-weight: normal;
     font-style: normal;
 }
@@ -114,6 +120,7 @@ b {
   font-family: 'fm', 'jost', 'zenkaku', sans-serif;
   background-color: #000;
   color: #f7e97f;
+  padding: 12px 16px;
 }
 
 .mc {
@@ -122,6 +129,10 @@ b {
 
 .ut,.fm span {
   color: #740606;
+}
+
+.dark .ut {
+  color: #ff5353;
 }
 
 @media (max-width: 768px) {
@@ -133,7 +144,7 @@ b {
       font-size: 160%;
     }
 
-    .top-wall {
+    .top-wall-404 {
         padding-top: 120px;
         padding-bottom: 280px;
         background-position: center center;
@@ -150,7 +161,7 @@ b {
       font-size: 120%;
     }
 
-    .top-wall {
+    .top-wall-404 {
         padding-bottom: 220px;
         background-position: center center;
     }
@@ -162,7 +173,7 @@ b {
 <header id="mainHeader">
   <div class="logo">
     <a href="https://kokyujene.super-hiko14.com">
-    <img src="https://kokyujene.super-hiko14.com/images/icon.png" alt="LOGO">
+    <img src="https://kokyujene.super-hiko14.com/images/icon.webp" alt="LOGO">
     </a>
   </div>
 
@@ -235,8 +246,8 @@ b {
     <nav class="footer-nav">
       <a href="https://super-hiko14.com/privacypolicy/">プライバシーポリシー</a>
       <a href="https://super-hiko14.com/terms/">利用規約</a>
-      <a href="https://kokyujene.super-hiko14.com/license">ライセンス</a>
-      <a href="https://kokyujene.super-hiko14.com/contact">お問い合わせ</a>
+      <a href="https://kokyujene.super-hiko14.com/license/">ライセンス</a>
+      <a href="https://kokyujene.super-hiko14.com/contact/">お問い合わせ</a>
     </nav>
   </div>
 </footer>

@@ -1,7 +1,8 @@
 #mainHeader {
     position: fixed;
     top: 0;
-    width: 100%;
+    left: 0;
+    right: 0;
     z-index: 1000;
     transition: opacity 0.3s, transform 0.3s;
 }
@@ -129,28 +130,32 @@ a[href^="http"]:not([href*="kokyujene.super-hiko14.com"]):not(.news-box)::after 
 
 @font-face {
     font-family: 'jost';
-    src: url('../fonts/Jost-Bold.ttf') format('truetype');
+    src: url('../fonts/Jost-Bold.woff2') format('woff2'),
+         url('../fonts/Jost-Bold.ttf') format('truetype');
     font-weight: bold;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'jost';
-    src: url('../fonts/Jost.ttf') format('truetype');
+    src: url('../fonts/Jost.woff2') format('woff2'),
+         url('../fonts/Jost.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'zenkaku';
-    src: url('../fonts/zenkaku.ttf') format('truetype');
+    src: url('../fonts/zenkaku.woff2') format('woff2'),
+         url('../fonts/zenkaku.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'zenkaku';
-    src: url('../fonts/zenkaku-Bold.ttf') format('truetype');
+    src: url('../fonts/zenkaku-Bold.woff2') format('woff2'),
+         url('../fonts/zenkaku-Bold.ttf') format('truetype');
     font-weight: bold;
     font-style: normal;
 }
@@ -377,10 +382,10 @@ main {
   transform: translateY(0);
 }
 
-.mobile-menu a:nth-child(1) { transition-delay: 0.05s; }
-.mobile-menu a:nth-child(2) { transition-delay: 0.1s; }
-.mobile-menu a:nth-child(3) { transition-delay: 0.15s; }
-.mobile-menu a:nth-child(4) { transition-delay: 0.2s; }
+.mobile-menu li:nth-child(1) a { transition-delay: 0.05s; }
+.mobile-menu li:nth-child(2) a { transition-delay: 0.1s; }
+.mobile-menu li:nth-child(3) a { transition-delay: 0.15s; }
+.mobile-menu li:nth-child(4) a { transition-delay: 0.2s; }
 
 body.menu-open {
   overflow: hidden;
@@ -472,6 +477,7 @@ body.menu-open {
     font-size: 18px;
     border-radius: 24px;
     text-align: center;           /* ← テキストを中央揃え */
+    cursor: pointer;
 }
 
 .dark .my-button {
@@ -655,6 +661,7 @@ body.menu-open {
     padding: 0 20px;
     width: 100%;
     max-width: 1600px;
+    box-sizing: border-box;
 }
 
 .top-box {
@@ -720,6 +727,24 @@ h2 {
 
 p {
     font-size: 20px;
+    word-break: auto-phrase;      /* 言葉の途中で改行しない(対応ブラウザのみ) */
+}
+
+/* 見出しの改行をきれいに */
+.title h1,
+h2,
+.news-title {
+    word-break: auto-phrase;
+    text-wrap: balance;
+}
+
+/* 壁紙の上のサブタイトルは背景に埋もれるので、明るい色にする */
+.top-box .sub-title,
+.dark .top-box .sub-title {
+    color: #ffe9c4;
+    border-bottom-color: #ffe9c4;
+    opacity: 0.9;
+    text-shadow: 1px 1px 0 #351a00;
 }
 
 .my-box {
@@ -795,6 +820,11 @@ footer p {
     opacity: 1;
 }
 
+/* 明るいテーマだとロゴの白い文字が背景に溶けるので影をつける */
+html:not(.dark) .footer-top a img {
+    filter: drop-shadow(1px 1px 0 #351a0099);
+}
+
 /* 下段: コピーライト（左）+ ナビリンク（右） */
 .footer-bottom {
     display: flex;
@@ -815,6 +845,8 @@ footer p {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
+    margin-left: -10px;
+    overflow: hidden;             /* 折り返した行の先頭の区切り線を隠す */
 }
 
 .footer-nav a {
@@ -824,6 +856,7 @@ footer p {
     display: inline-block;
     position: relative;
     font-size: 14px;
+    margin-left: -1px;
 }
 
 /* 区切り線（最初のリンク以外の左に縦線） */
@@ -852,9 +885,10 @@ footer p {
     .footer-nav {
         justify-content: flex-start;
     }
-    
-    .theme-toggle-icon {
-        margin-left: 25px;
+
+    .footer-top,
+    .footer-bottom {
+        width: 100%;
     }
 }
 
@@ -967,7 +1001,7 @@ footer p {
     }
 
     .mini-text {
-        font-size: 10px;
+        font-size: 14px;
     }
 
     .status-box {
@@ -1059,7 +1093,7 @@ footer p {
     }
 
     footer p {
-        font-size: 10px;
+        font-size: 12px;
     }
 
     footer img {
@@ -1068,8 +1102,10 @@ footer p {
     }
 
     .footer-icon img {
-        width: 15px;
+        width: 20px;
         height: auto;
+        padding: 12px;            /* 指で押しやすいように */
+        margin: -12px;
     }
 
     footer li {
@@ -1086,7 +1122,7 @@ footer p {
     }
 
     .my-button {
-        font-size: 12px;
+        font-size: 14px;
         padding: 10px 15px;
         border-radius: 24px;
     }
@@ -1096,8 +1132,9 @@ footer p {
     }
 
     .footer-icon {
-        width: 16px;
-        height: 16px;
+        width: 20px;
+        height: 20px;
+        margin-right: 4px;
     }
 
     .title {
@@ -1183,6 +1220,15 @@ footer p {
     transform: translateY(6px);
     transition: opacity 0.5s ease, transform 0.5s ease;
     font-size: 50px;
+}
+
+/* 最初のアニメーション中はスクロールさせない(index.htmlのlockScroll) */
+body.scroll-locked {
+    overflow: hidden;
+}
+
+html:has(body.scroll-locked) {
+    scrollbar-gutter: stable;
 }
 
 /* =====================
@@ -1381,7 +1427,7 @@ footer p {
     display: flex;
     gap: 4px;
     flex-wrap: wrap;
-    margin: 0 auto 20px;
+    margin: 20px auto;
     align-items: center;
     max-width: 780px;
     padding: 0 16px;
@@ -1452,6 +1498,31 @@ footer p {
     letter-spacing: 0.05em;
 }
 
+/* フッターにくっつかないように */
+main > #news-list {
+    margin-bottom: 32px;
+}
+
+#links {
+    padding-bottom: 24px;
+}
+
+/* =====================
+   ニュース記事の画像・動画
+   ===================== */
+main .news-img {
+    max-width: min(500px, 100%);
+    height: auto;
+}
+
+.youtube {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 24px;
+}
+
 /* =====================
    News page: ヒーロー壁紙
    ===================== */
@@ -1502,6 +1573,30 @@ b { font-size: 125%; }
         background-attachment: scroll;
     }
 
+    .top-wall-members,
+    .top-wall-news {
+        padding-top: 120px;
+        padding-bottom: 280px;
+    }
+
+    /* 文章が画面の端にくっつかないように */
+    .members {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    main > p.center,
+    main > .center > p,
+    .content-box .box1,
+    .contact-mail {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .me-box {
+        max-width: calc(100% - 72px);
+    }
+
     .welcome-text {
         font-size: 40px;
     }
@@ -1512,7 +1607,7 @@ b { font-size: 125%; }
     }
 
     .scroll-text {
-        font-size: 40px;
+        font-size: 20px;
     }
 
     .scroll-text span {
@@ -1532,7 +1627,7 @@ b { font-size: 125%; }
 
     .news-box {
         font-size: 0.85rem;
-        padding: 24px 20px;
+        padding: 36px 20px;       /* カテゴリーと日付にタイトルが重ならないように */
         border-radius: 24px;
         min-height: 110px;
     }
@@ -1554,7 +1649,21 @@ b { font-size: 125%; }
     }
 
     .scroll-text {
-        font-size: 8px;
+        font-size: 14px;
+    }
+
+    .top-wall-members,
+    .top-wall-news {
+        padding-bottom: 220px;
+    }
+
+    /* 記事のタイトルは長いので、言葉の途中で切れない大きさにする */
+    .top-wall-news .title:has(+ .sub-title) h1 {
+        font-size: 44px;
+    }
+
+    .top-wall-me .title h1 {
+        font-size: 44px;
     }
 
     .news-controls {
