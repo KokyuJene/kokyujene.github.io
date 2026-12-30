@@ -1,7 +1,8 @@
 #mainHeader {
     position: fixed;
     top: 0;
-    width: 100%;
+    left: 0;
+    right: 0;
     z-index: 1000;
     transition: opacity 0.3s, transform 0.3s;
 }
@@ -96,22 +97,34 @@ a:not(.footer-nav a):not(.news-box):focus-visible::before {
     transform: scaleX(1);
 }
 
-a:focus,
-a:focus-visible {
+a:focus {
     outline: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+.theme-toggle-icon:focus-visible {
+    outline: 3px solid #ffaa00;
+    outline-offset: 4px;
+}
+
+a.now:not(.footer-nav a):not(.news-box)::before {
+    height: 4px;
+    background: #ffaa00;
+    transform: scaleX(1);
 }
 
 /* 外部リンク用アイコン（kokyujene.super-hiko14.com 以外へのリンク。.news-boxは除外） */
 a[href^="http"]:not([href*="kokyujene.super-hiko14.com"]):not(.news-box)::after {
     content: "";
     display: inline-block;
-    width: 0.8em;
-    height: 0.8em;
-    margin-left: 0.25em;
+    width: 0.7em;
+    height: 0.7em;
+    margin-left: 0.35em;
     vertical-align: middle;
     background-color: currentColor;
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='7' y1='17' x2='17' y2='7'%3E%3C/line%3E%3Cpolyline points='7 7 17 7 17 17'%3E%3C/polyline%3E%3C/svg%3E");
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='7' y1='17' x2='17' y2='7'%3E%3C/line%3E%3Cpolyline points='7 7 17 7 17 17'%3E%3C/polyline%3E%3C/svg%3E");
+    -webkit-mask-image: url(../images/arrow.webp);
+    mask-image: url(../images/arrow.webp);
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
     -webkit-mask-size: contain;
@@ -124,33 +137,41 @@ a[href^="http"]:not([href*="kokyujene.super-hiko14.com"]):not(.news-box)::after 
 }
 
 @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
     a { transition: none; }
+    .fade-in { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .scroll-text { animation: none !important; }
+    .my-button, .news-box, .news-nav a, .name img, header, .logo img { transition: none !important; }
 }
 
 @font-face {
     font-family: 'jost';
-    src: url('../fonts/Jost-Bold.ttf') format('truetype');
+    src: url('../fonts/Jost-Bold.woff2') format('woff2'),
+         url('../fonts/Jost-Bold.ttf') format('truetype');
     font-weight: bold;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'jost';
-    src: url('../fonts/Jost.ttf') format('truetype');
+    src: url('../fonts/Jost.woff2') format('woff2'),
+         url('../fonts/Jost.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'zenkaku';
-    src: url('../fonts/zenkaku.ttf') format('truetype');
+    src: url('../fonts/zenkaku.woff2') format('woff2'),
+         url('../fonts/zenkaku.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'zenkaku';
-    src: url('../fonts/zenkaku-Bold.ttf') format('truetype');
+    src: url('../fonts/zenkaku-Bold.woff2') format('woff2'),
+         url('../fonts/zenkaku-Bold.ttf') format('truetype');
     font-weight: bold;
     font-style: normal;
 }
@@ -163,6 +184,25 @@ header {
     font-size: 20px;
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
+}
+
+#mainHeader.hidden {
+    visibility: hidden;
+}
+
+#mainHeader,
+.logo img {
+    transition: opacity 0.3s, transform 0.3s, height 0.25s, padding 0.25s;
+}
+
+.header-theme {
+    position: absolute;
+    top: 50%;
+    right: 32px;
+    width: 28px;
+    height: 28px;
+    transform: translateY(-50%);
+    cursor: pointer;
 }
 
 .dark header {
@@ -181,6 +221,7 @@ header {
   height: 44px;
   z-index: 12050;
   pointer-events: none;
+  border-radius: 15px;
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
 }
@@ -317,6 +358,7 @@ body {
 main {
     color: #291400;
     flex: 1;
+    padding-bottom: 28px;
 }
 
 .dark main {
@@ -328,12 +370,12 @@ main {
   inset: 0;
   width: 100%;
   height: 100%;
-  background: rgba(8, 7, 3, 0.699);
+  background: rgba(8, 7, 3, 0.8);
   backdrop-filter: blur(6px);
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
+  gap: 24px;
 
   opacity: 0;
   visibility: hidden;
@@ -354,12 +396,33 @@ main {
 .mobile-menu ul {
   list-style: none;
   margin: 0;
-  padding: 0;
-  text-align: center;
+  padding: 14px 0 14px 20px;
+  text-align: left;
+  border-left: 8px solid #ffaa00;
 }
 
 .mobile-menu li {
-  margin: 18px 0;
+  margin: 14px 0;
+}
+
+.mobile-logo {
+  width: min(100px, 26vw);
+  height: auto;
+}
+
+.mobile-theme {
+  position: absolute;
+  left: 50%;
+  bottom: calc(48px + env(safe-area-inset-bottom));
+  width: 28px;
+  height: 28px;
+  padding: 12px;
+  margin-left: -26px;
+  cursor: pointer;
+}
+
+html:not(.dark) .mobile-theme {
+  filter: invert(1);
 }
 
 .mobile-menu a {
@@ -377,10 +440,10 @@ main {
   transform: translateY(0);
 }
 
-.mobile-menu a:nth-child(1) { transition-delay: 0.05s; }
-.mobile-menu a:nth-child(2) { transition-delay: 0.1s; }
-.mobile-menu a:nth-child(3) { transition-delay: 0.15s; }
-.mobile-menu a:nth-child(4) { transition-delay: 0.2s; }
+.mobile-menu li:nth-child(1) a { transition-delay: 0.05s; }
+.mobile-menu li:nth-child(2) a { transition-delay: 0.1s; }
+.mobile-menu li:nth-child(3) a { transition-delay: 0.15s; }
+.mobile-menu li:nth-child(4) a { transition-delay: 0.2s; }
 
 body.menu-open {
   overflow: hidden;
@@ -389,6 +452,15 @@ body.menu-open {
 
 @media screen and (min-width: 580px) {
   .header-icon-menu { display: none; }
+}
+
+@media screen and (min-width: 581px) {
+  .mobile-menu { display: none; }
+
+  body.menu-open {
+    overflow: visible;
+    touch-action: auto;
+  }
 }
 
 .fade-in {
@@ -472,19 +544,57 @@ body.menu-open {
     font-size: 18px;
     border-radius: 24px;
     text-align: center;           /* ← テキストを中央揃え */
+    text-shadow: 1px 1px 0 #a86500;
+    box-shadow: 0 4px 0 #cf8500;
+    border: 0;
+    font-family: inherit;
+    line-height: inherit;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.my-button::before {
+    display: none;
 }
 
 .dark .my-button {
     background-color: #81580b;
     color: #fff8eb;
+    text-shadow: 1px 1px 0 #3d2700;
+    box-shadow: 0 4px 0 #4d3300;
+}
+
+.link-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 24px;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px;
 }
 
 .link-buttons .my-button {
-    width: 400px;
+    display: block;
+    margin: 0;
+}
+
+.link-buttons .my-button::after {
+    display: none !important;
 }
 
 .my-button:hover {
-    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #cf8500;
+}
+
+.dark .my-button:hover {
+    box-shadow: 0 6px 0 #4d3300;
+}
+
+.my-button:active,
+.dark .my-button:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #cf8500;
 }
 
 /* --- 矢印 --- */
@@ -497,13 +607,14 @@ body.menu-open {
 }
 
 .arrow img {
-    width: 24px;
-    height: 24px;
+    width: 16px;
+    height: 16px;
+    display: block;
 }
 
 /* ホバー時の移動 */
 .my-button:hover .arrow {
-    transform: translate(8px, -8px); /* ← 元の動作 */
+    transform: translate(4px, calc(-50% - 4px));
 }
 
 
@@ -575,7 +686,9 @@ body.menu-open {
     text-shadow: 2px 2px 0 var(--tw-text-shadow-color, #ffc880);
 }
 
-.dark .title {
+.dark .title,
+.top-wall-news .title,
+.top-wall-me .title {
     color: #f3d9b0;
     text-shadow: 2px 2px 0 var(--tw-text-shadow-color, #693c00);
 }
@@ -655,6 +768,7 @@ body.menu-open {
     padding: 0 20px;
     width: 100%;
     max-width: 1600px;
+    box-sizing: border-box;
 }
 
 .top-box {
@@ -687,7 +801,7 @@ h2 {
 .sub-title {
     font-size: 18px;
     color: #29231d;
-    opacity: 0.3;
+    opacity: 0.55;
     padding-bottom: 10px;
     border-bottom: 2px solid #160b00;
     margin-left: auto;
@@ -720,9 +834,31 @@ h2 {
 
 p {
     font-size: 20px;
+    word-break: auto-phrase;
+    text-wrap: balance;
+}
+
+.title h1,
+h2,
+.news-title,
+.news-nav a {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+
+.top-box .sub-title,
+.dark .top-box .sub-title {
+    color: #ffe9c4;
+    border-bottom-color: #ffe9c4;
+    opacity: 0.9;
+    text-shadow: 1px 1px 0 #351a00;
 }
 
 .my-box {
+    width: calc(100% - 24px);
+    max-width: 1100px;
+    box-sizing: border-box;
     padding: 20px;
     margin: 20px auto;
     background-color: #fff1d6;
@@ -740,6 +876,14 @@ p {
 
 .dark .juyo {
     background-color: #130808;
+}
+
+.contact-mail p {
+    text-wrap: wrap;
+}
+
+.time {
+    display: inline-block;
 }
 
 .osyare_tate {
@@ -795,6 +939,10 @@ footer p {
     opacity: 1;
 }
 
+html:not(.dark) .footer-top a img {
+    filter: drop-shadow(1px 1px 0 #351a0099);
+}
+
 /* 下段: コピーライト（左）+ ナビリンク（右） */
 .footer-bottom {
     display: flex;
@@ -815,15 +963,18 @@ footer p {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
+    margin-left: -10px;
+    overflow: hidden;
 }
 
 .footer-nav a {
-    padding: 4px 10px;
+    padding: 8px 10px;
     text-decoration: none;
     color: inherit;
     display: inline-block;
     position: relative;
     font-size: 14px;
+    margin-left: -1px;
 }
 
 /* 区切り線（最初のリンク以外の左に縦線） */
@@ -850,11 +1001,24 @@ footer p {
         align-items: flex-start;
     }
     .footer-nav {
-        justify-content: flex-start;
+        display: grid;
+        grid-template-columns: auto auto;
+        gap: 4px 24px;
+        margin-left: 0;
     }
-    
-    .theme-toggle-icon {
-        margin-left: 25px;
+
+    .footer-nav a {
+        padding: 8px 0;
+        margin-left: 0;
+    }
+
+    .footer-nav a::before {
+        display: none;
+    }
+
+    .footer-top,
+    .footer-bottom {
+        width: 100%;
     }
 }
 
@@ -879,6 +1043,22 @@ footer p {
     background-color: #130f08;
 }
 
+.members-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.members-list .members {
+    margin: 0;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+.members:hover .name img {
+    transform: rotate(-8deg) scale(1.15);
+}
+
 .name {
     font-size: 40px;
     text-shadow: #ffc880 2px 2px;
@@ -891,8 +1071,10 @@ footer p {
 
 .name img {
     margin: auto 15px;
-    width: 48px;
+    width: 64px;
     height: auto;
+    image-rendering: pixelated;
+    transition: transform 0.15s;
 }
 
 .dark .name {
@@ -914,6 +1096,10 @@ footer p {
     .logo img {
         height: 80px;
         padding: 0 20px;
+    }
+
+    .members-list {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .list li {
@@ -967,16 +1153,13 @@ footer p {
     }
 
     .mini-text {
-        font-size: 10px;
+        font-size: 14px;
     }
 
     .status-box {
         font-size: 15px;
     }
 
-    .link-buttons .my-button {
-        width: 350px;
-    }
 
     .title {
         font-size: 45px;
@@ -1059,7 +1242,7 @@ footer p {
     }
 
     footer p {
-        font-size: 10px;
+        font-size: 12px;
     }
 
     footer img {
@@ -1068,8 +1251,10 @@ footer p {
     }
 
     .footer-icon img {
-        width: 15px;
+        width: 20px;
         height: auto;
+        padding: 12px;
+        margin: -12px;
     }
 
     footer li {
@@ -1086,18 +1271,21 @@ footer p {
     }
 
     .my-button {
-        font-size: 12px;
-        padding: 10px 15px;
+        font-size: 16px;
+        padding: 11px 20px;
         border-radius: 24px;
     }
 
-    .link-buttons .my-button {
-        width: 250px;
+    .link-buttons {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        max-width: 340px;
     }
 
     .footer-icon {
-        width: 16px;
-        height: 16px;
+        width: 20px;
+        height: 20px;
+        margin-right: 4px;
     }
 
     .title {
@@ -1109,8 +1297,27 @@ footer p {
     }
 
     .name img {
+        width: 48px;
         margin: auto 10px;
     }
+}
+
+header.small {
+    height: 50px;
+    padding: 8px 20px;
+}
+
+header.small .logo img {
+    height: 50px;
+}
+
+header.small .list ul {
+    margin: 0 20px;
+}
+
+header.small .list li {
+    padding: 8px 20px;
+    font-size: 20px;
 }
 
 /* --- 追加の上書きルール --- */
@@ -1183,6 +1390,14 @@ footer p {
     transform: translateY(6px);
     transition: opacity 0.5s ease, transform 0.5s ease;
     font-size: 50px;
+}
+
+body.scroll-locked {
+    overflow: hidden;
+}
+
+html:has(body.scroll-locked) {
+    scrollbar-gutter: stable;
 }
 
 /* =====================
@@ -1268,28 +1483,32 @@ footer p {
     font-size: 1rem;
     text-decoration: none;
     box-sizing: border-box;
-    border: 1.5px solid rgba(255, 242, 216, 0.3);
-    transition: all 0.3s ease;
+    box-shadow: 3px 3px 0 #ffd89a;
+    transition: transform 0.15s, box-shadow 0.15s;
     position: relative;
-    overflow: hidden;
     min-height: 100px;
     gap: 12px;
 }
 
 .dark .news-box {
-    background: #0f0b04;
+    background: #171106;
     color: #fff8eb;
-    border-color: rgba(19, 17, 12, 0.25);
+    box-shadow: 3px 3px 0 #3d2a08;
 }
 
 .news-box:hover {
-    border-color: rgba(255, 230, 181, 0.5);
-    background: #fff5dd;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 #ffbb32;
 }
 
 .dark .news-box:hover {
-    background: #080501;
-    border-color: rgba(12, 12, 11, 0.5);
+    box-shadow: 5px 5px 0 #81580b;
+}
+
+.news-box:active,
+.dark .news-box:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 #ffbb32;
 }
 
 /* ホバー時に下線が出ないよう ::after を無効化 */
@@ -1307,23 +1526,15 @@ footer p {
     right: 12px;
     float: none;
     line-height: 1;
-    opacity: 0.75;
-    transition: opacity 0.3s ease;
-}
-
-.news-box:hover .catego {
-    opacity: 1;
 }
 
 .date {
-    font-size: 0.7rem;
-    color: #b07020;
+    font-size: 0.85rem;
+    color: #8f5510;
     white-space: nowrap;
     align-self: center;
     letter-spacing: 0.04em;
     font-weight: 500;
-    opacity: 0.75;
-    transition: opacity 0.3s ease;
     position: absolute;
     bottom: 12px;
     left: 24px;
@@ -1334,13 +1545,9 @@ footer p {
     color: #ffc85b;
 }
 
-.news-box:hover .date {
-    opacity: 1;
-}
-
 .news-title {
     text-align: center;
-    font-size: 1.2rem;
+    font-size: 1.35rem;
     font-weight: 700;
     min-width: 0;
     line-height: 1.5;
@@ -1352,10 +1559,9 @@ footer p {
 }
 
 .des {
-    font-size: 0.8rem;
-    opacity: 0.7;
+    font-size: 0.95rem;
+    opacity: 0.75;
     text-align: center;
-    margin-top: 8px;
     line-height: 1.5;
     position: relative;
     z-index: 2;
@@ -1369,79 +1575,121 @@ footer p {
 /* =====================
    カテゴリーバッジ
    ===================== */
-.緊急               { background: #ff5a47; color: #fff; padding: 3px 10px; border-radius: 999px; display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.03em; }
-.特大お知らせ        { background: #ffb020; color: #fff; padding: 3px 10px; border-radius: 999px; display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.03em; }
-.ちょっとしたお知らせ { background: #2ec87a; color: #fff; padding: 3px 10px; border-radius: 999px; display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.03em; }
-.投票               { background: #7a7a8a; color: #fff; padding: 3px 10px; border-radius: 999px; display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.03em; }
+.緊急               { background: #ff5a47; color: #fff; padding: 4px 10px; border-radius: 999px; display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.03em; text-shadow: 1px 1px 0 #0006; }
+.特大お知らせ        { background: #ffb020; color: #fff; padding: 4px 10px; border-radius: 999px; display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.03em; text-shadow: 1px 1px 0 #0006; }
+.ちょっとしたお知らせ { background: #2ec87a; color: #fff; padding: 4px 10px; border-radius: 999px; display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.03em; text-shadow: 1px 1px 0 #0006; }
+.投票               { background: #7a7a8a; color: #fff; padding: 4px 10px; border-radius: 999px; display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.03em; text-shadow: 1px 1px 0 #0006; }
 
 /* =====================
    News page: フィルター・コントロール
    ===================== */
 .news-controls {
     display: flex;
-    gap: 4px;
+    flex-direction: column;
+    gap: 14px;
+    width: calc(100% - 32px);
+    max-width: 748px;
+    margin: 20px auto;
+    padding: 14px 14px 18px;
+    box-sizing: border-box;
+    background: #fff1d6;
+    border-radius: 24px;
+}
+
+.dark .news-controls {
+    background: #130f08;
+}
+
+.filters,
+.controls-right {
+    display: flex;
     flex-wrap: wrap;
-    margin: 0 auto 20px;
     align-items: center;
-    max-width: 780px;
+    gap: 12px 8px;
+}
+
+.news-controls button,
+#sortSelect,
+#q {
+    height: 44px;
+    margin: 0;
     padding: 0 16px;
     box-sizing: border-box;
+    border: 0;
+    border-radius: 22px;
+    background-color: #ffe1a4;
+    color: #362400;
+    font-family: 'Jost', 'zenkaku', sans-serif;
+    font-size: 16px;
+    font-weight: bold;
 }
 
 .news-controls button {
-    margin: 4px 4px;
-    padding: 6px 16px;
-    border-radius: 999px;
-    border: 1.5px solid rgba(0, 0, 0, 0.12);
-    background: transparent;
+    flex: 1 0 auto;
+    padding: 0 14px;
+    font-size: 15px;
+    box-shadow: 0 4px 0 #f0bd62;
     cursor: pointer;
-    font-family: 'Jost', 'zenkaku', sans-serif;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: #5a3e00;
-    transition: background 0.15s, color 0.15s, border-color 0.15s;
-}
-
-.dark .news-controls button {
-    border-color: rgba(255, 255, 255, 0.15);
-    background: transparent;
-    color: #ffd98a;
-}
-
-.news-controls button:hover {
-    background: rgba(255, 170, 0, 0.12);
-    border-color: #ffaa00;
+    transition: transform 0.1s, box-shadow 0.1s;
 }
 
 .news-controls button.active {
     background: #ffaa00;
     color: #fff;
-    border-color: #ffaa00;
+    text-shadow: 1px 1px 0 #0006;
+    box-shadow: none;
+    transform: translateY(4px);
 }
 
-.controls-right {
-    margin-left: auto;
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    flex-wrap: wrap;
+.news-controls button.active[data-filter="緊急"]               { background: #ff5a47; }
+.news-controls button.active[data-filter="ちょっとしたお知らせ"] { background: #2ec87a; }
+.news-controls button.active[data-filter="投票"]               { background: #7a7a8a; }
+
+#sortSelect {
+    flex: 1 0 auto;
+    padding-right: 40px;
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 4' shape-rendering='crispEdges'%3E%3Cpath fill='%23cf8500' d='M0 0h7v1H0zM1 1h5v1H1zM2 2h3v1H2zM3 3h1v1H3z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 14px 8px;
+    box-shadow: 0 4px 0 #f0bd62;
+    cursor: pointer;
 }
 
-#sortSelect,
 #q {
-    padding: 6px 10px;
-    border-radius: 24px;
-    border: 1px solid #ddd;
-    background: #fff8ec;
-    font-family: 'Jost', 'zenkaku', sans-serif;
-    font-size: 0.85rem;
+    flex: 1000 1 180px;
+    min-width: 0;
+    -webkit-appearance: none;
+    appearance: none;
+    background: #fffaf0;
+    box-shadow: inset 0 4px 0 #f3dcb0;
+    font-weight: normal;
 }
 
-.dark #sortSelect,
+#q::placeholder {
+    color: #8f7a5a;
+    opacity: 1;
+}
+
+.dark .news-controls button:not(.active),
+.dark #sortSelect {
+    background-color: #362400;
+    color: #ffefce;
+    box-shadow: 0 4px 0 #1f1500;
+}
+
 .dark #q {
-    background: #1b1200;
-    border-color: #1a1a1a;
+    background: #080501;
     color: #fff6e5;
+    box-shadow: inset 0 4px 0 #1f1500;
+}
+
+#sortSelect:focus-visible,
+#q:focus-visible {
+    outline: 3px solid #ffaa00;
+    outline-offset: 2px;
 }
 
 .news-empty {
@@ -1451,6 +1699,195 @@ footer p {
     font-size: 0.9rem;
     letter-spacing: 0.05em;
 }
+
+/* =====================
+   ニュース記事の画像・動画
+   ===================== */
+main .news-img {
+    max-width: min(500px, 100%);
+    height: auto;
+}
+
+.youtube {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 24px;
+}
+
+body:has(#imgOverlay[style*="flex"]) {
+    overflow: hidden;
+}
+
+#overlayImg {
+    cursor: zoom-in;
+}
+
+#imgOverlay.big-img {
+    display: block !important;
+    overflow: auto;
+}
+
+#imgOverlay.big-img #overlayImg {
+    display: block;
+    width: 250vw;
+    max-width: none;
+    max-height: none;
+    margin: 30vh 0;
+    cursor: zoom-out;
+    animation: none;
+}
+
+#imgOverlay.big-img #closeOverlay {
+    position: fixed;
+}
+
+.overlay-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    font-size: 18px;
+}
+
+.overlay-nav button {
+    width: 48px;
+    height: 48px;
+    border: 0;
+    background: transparent;
+    color: #ffbb32;
+    font-family: 'Jost', 'zenkaku', sans-serif;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+#imgOverlay.big-img .overlay-nav {
+    display: none;
+}
+
+/* =====================
+   ニュース記事の日付・前後の記事
+   ===================== */
+.news-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    min-height: 28px;
+    color: #ffe9c4;
+    font-size: 16px;
+    text-shadow: 1px 1px 0 #351a00;
+}
+
+.news-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    max-width: 780px;
+    margin: 32px auto 12px;
+    padding: 0 16px;
+}
+
+.news-nav a {
+    padding: 16px;
+    border-radius: 24px;
+    background: #fff3db;
+    box-shadow: 3px 3px 0 #ffd89a;
+    text-align: left;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.5;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.news-nav a::before {
+    display: none;
+}
+
+.news-nav a.next {
+    grid-column: 2;
+    text-align: right;
+}
+
+.news-nav span {
+    display: block;
+    color: #8f5510;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.dark .news-nav a {
+    background: #171106;
+    box-shadow: 3px 3px 0 #3d2a08;
+}
+
+.dark .news-nav span {
+    color: #ffc85b;
+}
+
+.news-nav a:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 #ffbb32;
+}
+
+.dark .news-nav a:hover {
+    box-shadow: 5px 5px 0 #81580b;
+}
+
+.news-nav a:active,
+.dark .news-nav a:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 #ffbb32;
+}
+
+/* =====================
+   Rules
+   ===================== */
+.rules-box {
+    max-width: 780px;
+}
+
+.rules-box ul {
+    margin: 0;
+    padding: 0 12px 12px;
+    text-align: left;
+}
+
+.rules-box li {
+    padding: 14px 0 14px 60px;
+    border-bottom: 2px dotted #ffbb3280;
+    font-size: 20px;
+    line-height: 1.6;
+    text-indent: -60px;
+    word-break: auto-phrase;
+    text-wrap: pretty;
+}
+
+.rules-box li:last-child {
+    border-bottom: 0;
+}
+
+.rules-box .ok,
+.rules-box .ng {
+    display: block;
+    text-indent: 0;
+}
+
+.rules-box .ok b,
+.rules-box .ng b {
+    font-size: 100%;
+}
+
+.rules-box .ok b { color: #16864c; }
+.rules-box .ng b { color: #d93422; }
+.dark .rules-box .ok b { color: #2ec87a; }
+.dark .rules-box .ng b { color: #ff7a6a; }
 
 /* =====================
    News page: ヒーロー壁紙
@@ -1502,6 +1939,25 @@ b { font-size: 125%; }
         background-attachment: scroll;
     }
 
+    .top-wall-members,
+    .top-wall-news {
+        padding-top: 120px;
+        padding-bottom: 280px;
+    }
+
+    .members {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    main > p.center,
+    main > .center > p,
+    .content-box .box1,
+    .contact-mail {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
     .welcome-text {
         font-size: 40px;
     }
@@ -1512,7 +1968,7 @@ b { font-size: 125%; }
     }
 
     .scroll-text {
-        font-size: 40px;
+        font-size: 20px;
     }
 
     .scroll-text span {
@@ -1532,13 +1988,24 @@ b { font-size: 125%; }
 
     .news-box {
         font-size: 0.85rem;
-        padding: 24px 20px;
+        padding: 36px 20px;
         border-radius: 24px;
         min-height: 110px;
     }
 
     .news-title {
-        font-size: 1.05rem;
+        font-size: 1.15rem;
+    }
+
+    .rules-box li {
+        font-size: 17px;
+        padding-left: 52px;
+        text-indent: -52px;
+    }
+
+    .news-nav a {
+        padding: 14px;
+        font-size: 14px;
     }
 
     .catego {
@@ -1548,28 +2015,34 @@ b { font-size: 125%; }
     }
 
     .date {
-        font-size: 0.65rem;
+        font-size: 0.8rem;
         bottom: 10px;
         left: 20px;
     }
 
     .scroll-text {
-        font-size: 8px;
+        font-size: 14px;
     }
 
-    .news-controls {
-        flex-direction: column;
-        align-items: flex-start;
+    .top-wall-members,
+    .top-wall-news {
+        padding-bottom: 220px;
     }
 
-    .controls-right {
-        margin-left: 0;
-        width: 100%;
+    .top-wall-news .title:has(+ .sub-title) h1 {
+        font-size: 44px;
     }
 
-    #q {
-        width: 100%;
-        box-sizing: border-box;
+    .top-wall-me .title h1 {
+        font-size: 44px;
+    }
+
+    .news-controls button {
+        padding: 0 10px;
+    }
+
+    .controls-right label {
+        display: none;
     }
 
     .footer-icon {

@@ -9,18 +9,20 @@
   <meta name="google-site-verification" content="9_dxQw3tiC3vs0ur8X4JLnf7vINwHN3m_qnyZO_3PDM" />
 
 <!-- OGP (Open Graph Protocol) -->
-  <meta property="og:title" content="新 高級ジェネ™ 公式サイト" />
+  <meta property="og:title" content="NEWS | 新 高級ジェネ™ 公式サイト" />
   <meta property="og:description" content="Super Hiko14がホストを運営するマインクラフト統合版サーバー『新 高級ジェネ』の公式サイト! 高級ジェネの運営メンバーやルールなどが記述されているページもあり、最新情報をお届けするニュースや、お問い合わせページ、Youtube、X、オープンチャット、Discordなどのリンクも記載!" />
-  <meta property="og:image" content="https://kokyujene.super-hiko14.com/ogp.webp /">
-  <meta property="og:url" content="https://kokyujene.super-hiko14.com" />
+  <meta property="og:image" content="https://kokyujene.super-hiko14.com/ogp.webp" />
+  <meta property="og:url" content="https://kokyujene.super-hiko14.com/news/" />
   <meta property="og:type" content="website" />
 
 <!-- X(Twitter)用 -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@KokyuJene">
-  <meta name="twitter:title" content="新 高級ジェネ 公式サイト">
+  <meta name="twitter:title" content="NEWS | 新 高級ジェネ™ 公式サイト">
   <meta name="twitter:description" content="Super Hiko14がホストを運営するマインクラフト統合版サーバー『新 高級ジェネ』の公式サイト! 高級ジェネの運営メンバーやルールなどが記述されているページもあり、最新情報をお届けするニュースや、お問い合わせページ、Youtube、X、オープンチャット、Discordなどのリンクも記載!">
   <meta name="twitter:image" content="https://kokyujene.super-hiko14.com/ogp.webp">
+
+  <script>if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');</script>
 
 <!-- ico, etc... -->
   <link rel="icon" href="https://kokyujene.super-hiko14.com/favicon.ico" type="image/x-icon">
@@ -48,7 +50,7 @@
 <header id="mainHeader">
   <div class="logo">
     <a href="https://kokyujene.super-hiko14.com">
-    <img src="https://kokyujene.super-hiko14.com/images/icon.png" alt="LOGO">
+    <img src="https://kokyujene.super-hiko14.com/images/icon.webp" alt="LOGO">
     </a>
   </div>
 
@@ -61,6 +63,7 @@
     </ul>
   </div>
 
+  <img src="https://kokyujene.super-hiko14.com/images/moon.webp" alt="テーマ切替" class="theme-toggle-icon header-theme">
 </header>
 
 <div class="header-icon-menu" aria-hidden="false">
@@ -73,12 +76,14 @@
 </div>
 
   <nav id="mobileMenu" class="mobile-menu" aria-hidden="true">
+    <img src="https://kokyujene.super-hiko14.com/images/icon.webp" alt="" class="mobile-logo">
     <ul>
       <li><a href="https://kokyujene.super-hiko14.com/">home</a></li>
       <li><a href="https://kokyujene.super-hiko14.com/members/">members</a></li>
       <li><a href="https://kokyujene.super-hiko14.com/rules/">rules</a></li>
       <li><a href="https://kokyujene.super-hiko14.com/news/">news</a></li> 
     </ul>
+    <img src="https://kokyujene.super-hiko14.com/images/moon.webp" alt="テーマ切替" class="theme-toggle-icon mobile-theme">
   </nav>
 
 <main>
@@ -93,8 +98,8 @@
 </div>
 </div>
 
-    <div class="news-controls" aria-hidden="false">
-      <div>
+    <div class="news-controls">
+      <div class="filters">
         <button data-filter="all" class="active">すべて</button>
         <button data-filter="緊急">緊急</button>
         <button data-filter="特大お知らせ">特大お知らせ</button>
@@ -130,8 +135,8 @@
     <nav class="footer-nav">
       <a href="https://super-hiko14.com/privacypolicy/">プライバシーポリシー</a>
       <a href="https://super-hiko14.com/terms/">利用規約</a>
-      <a href="https://kokyujene.super-hiko14.com/license">ライセンス</a>
-      <a href="https://kokyujene.super-hiko14.com/contact">お問い合わせ</a>
+      <a href="https://kokyujene.super-hiko14.com/license/">ライセンス</a>
+      <a href="https://kokyujene.super-hiko14.com/contact/">お問い合わせ</a>
     </nav>
   </div>
 </footer>
@@ -219,7 +224,7 @@ function renderNews() {
       <a href="${item.link}" class="news-box">
         <div class="catego"><span class="${item.category}">» ${item.category} «</span></div>
         <div class="date">${item.date}</div>
-        <div class="news-title">${item.title}</div>
+        <div class="news-title">${wrapWords(item.title)}</div>
         <div class="des">${item.description}</div>
       </a>
     `;

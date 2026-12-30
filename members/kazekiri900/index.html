@@ -9,18 +9,20 @@
   <meta name="google-site-verification" content="9_dxQw3tiC3vs0ur8X4JLnf7vINwHN3m_qnyZO_3PDM" />
 
 <!-- OGP (Open Graph Protocol) -->
-  <meta property="og:title" content="新 高級ジェネ™ 公式サイト" />
+  <meta property="og:title" content="kazekiri900 | 新 高級ジェネ™ 公式サイト" />
   <meta property="og:description" content="Super Hiko14がホストを運営するマインクラフト統合版サーバー『新 高級ジェネ』の公式サイト! 高級ジェネの運営メンバーやルールなどが記述されているページもあり、最新情報をお届けするニュースや、お問い合わせページ、Youtube、X、オープンチャット、Discordなどのリンクも記載!" />
-  <meta property="og:image" content="https://kokyujene.super-hiko14.com/ogp.webp /">
-  <meta property="og:url" content="https://kokyujene.super-hiko14.com" />
+  <meta property="og:image" content="https://kokyujene.super-hiko14.com/ogp.webp" />
+  <meta property="og:url" content="https://kokyujene.super-hiko14.com/members/kazekiri900/" />
   <meta property="og:type" content="website" />
 
 <!-- X(Twitter)用 -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@KokyuJene">
-  <meta name="twitter:title" content="新 高級ジェネ 公式サイト">
+  <meta name="twitter:title" content="kazekiri900 | 新 高級ジェネ™ 公式サイト">
   <meta name="twitter:description" content="Super Hiko14がホストを運営するマインクラフト統合版サーバー『新 高級ジェネ』の公式サイト! 高級ジェネの運営メンバーやルールなどが記述されているページもあり、最新情報をお届けするニュースや、お問い合わせページ、Youtube、X、オープンチャット、Discordなどのリンクも記載!">
   <meta name="twitter:image" content="https://kokyujene.super-hiko14.com/ogp.webp">
+
+  <script>if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');</script>
 
 <!-- ico, etc... -->
   <link rel="icon" href="https://kokyujene.super-hiko14.com/favicon.ico" type="image/x-icon">
@@ -50,7 +52,7 @@
 
 .top-wall-me {
     position: relative;
-    background-image: url(me.webp);
+    background-image: url(me_2560.webp);
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
@@ -80,14 +82,16 @@
 .me-box {
     padding: 20px;
     margin: 20px auto;
-    background-color: #fdf0d7;
-    border-radius: 16px;
+    background-color: #fff1d6;
+    border-radius: 24px;
     text-align: center;
-    width: 650px;
+    width: calc(100% - 24px);
+    max-width: 690px;
+    box-sizing: border-box;
 }
 
 .dark .me-box {
-    background-color: #2c2215;
+    background-color: #130f08;
 }
 
 .big {
@@ -97,15 +101,11 @@
 }
 
 @media (max-width: 768px) {
-    .me-box {
-        width: 500px;
-    }
-
     .big {
       font-size: 160%;
     }
 
-    .top-wall {
+    .top-wall-me {
         padding-top: 120px;
         padding-bottom: 280px;
         background-position: center center;
@@ -114,15 +114,11 @@
 }
 
 @media screen and (max-width: 580px) {
-    .me-box {
-        width: 300px;
-    }
-
     .big {
       font-size: 120%;
     }
 
-    .top-wall {
+    .top-wall-me {
         padding-bottom: 220px;
         background-position: center center;
     }
@@ -134,7 +130,7 @@
 <header id="mainHeader">
   <div class="logo">
     <a href="https://kokyujene.super-hiko14.com">
-    <img src="https://kokyujene.super-hiko14.com/images/icon.png" alt="LOGO">
+    <img src="https://kokyujene.super-hiko14.com/images/icon.webp" alt="LOGO">
     </a>
   </div>
 
@@ -147,6 +143,7 @@
     </ul>
   </div>
 
+  <img src="https://kokyujene.super-hiko14.com/images/moon.webp" alt="テーマ切替" class="theme-toggle-icon header-theme">
 </header>
 
 <div class="header-icon-menu" aria-hidden="false">
@@ -159,12 +156,14 @@
 </div>
 
   <nav id="mobileMenu" class="mobile-menu" aria-hidden="true">
+    <img src="https://kokyujene.super-hiko14.com/images/icon.webp" alt="" class="mobile-logo">
     <ul>
       <li><a href="https://kokyujene.super-hiko14.com/">home</a></li>
       <li><a href="https://kokyujene.super-hiko14.com/members/">members</a></li>
       <li><a href="https://kokyujene.super-hiko14.com/rules/">rules</a></li>
       <li><a href="https://kokyujene.super-hiko14.com/news/">news</a></li> 
     </ul>
+    <img src="https://kokyujene.super-hiko14.com/images/moon.webp" alt="テーマ切替" class="theme-toggle-icon mobile-theme">
   </nav>
 
 <main>
@@ -187,7 +186,7 @@
 </div>
 
 <div class="center">
-  <a onclick="goBack()" class="my-button" style="cursor:pointer">戻る</a><br>
+  <a href="https://kokyujene.super-hiko14.com/members/" onclick="goBack(); return false" class="my-button">戻る</a><br>
 </div>
 
 </main>
@@ -206,8 +205,8 @@
     <nav class="footer-nav">
       <a href="https://super-hiko14.com/privacypolicy/">プライバシーポリシー</a>
       <a href="https://super-hiko14.com/terms/">利用規約</a>
-      <a href="https://kokyujene.super-hiko14.com/license">ライセンス</a>
-      <a href="https://kokyujene.super-hiko14.com/contact">お問い合わせ</a>
+      <a href="https://kokyujene.super-hiko14.com/license/">ライセンス</a>
+      <a href="https://kokyujene.super-hiko14.com/contact/">お問い合わせ</a>
     </nav>
   </div>
 </footer>

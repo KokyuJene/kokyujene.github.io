@@ -11,7 +11,7 @@
 <!-- OGP (Open Graph Protocol) -->
   <meta property="og:title" content="新 高級ジェネ™ 公式サイト" />
   <meta property="og:description" content="Super Hiko14がホストを運営するマインクラフト統合版サーバー『新 高級ジェネ』の公式サイト! 高級ジェネの運営メンバーやルールなどが記述されているページもあり、最新情報をお届けするニュースや、お問い合わせページ、Youtube、X、オープンチャット、Discordなどのリンクも記載!" />
-  <meta property="og:image" content="https://kokyujene.super-hiko14.com/ogp.webp /">
+  <meta property="og:image" content="https://kokyujene.super-hiko14.com/ogp.webp" />
   <meta property="og:url" content="https://kokyujene.super-hiko14.com" />
   <meta property="og:type" content="website" />
 
@@ -21,6 +21,8 @@
   <meta name="twitter:title" content="新 高級ジェネ 公式サイト">
   <meta name="twitter:description" content="Super Hiko14がホストを運営するマインクラフト統合版サーバー『新 高級ジェネ』の公式サイト! 高級ジェネの運営メンバーやルールなどが記述されているページもあり、最新情報をお届けするニュースや、お問い合わせページ、Youtube、X、オープンチャット、Discordなどのリンクも記載!">
   <meta name="twitter:image" content="https://kokyujene.super-hiko14.com/ogp.webp">
+
+  <script>if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');</script>
 
 <!-- ico, etc... -->
   <link rel="icon" href="https://kokyujene.super-hiko14.com/favicon.ico" type="image/x-icon">
@@ -69,7 +71,7 @@
 <header id="mainHeader" class="hidden">
   <div class="logo">
     <a href="https://kokyujene.super-hiko14.com">
-    <img src="images/icon.png" alt="LOGO">
+    <img src="images/icon.webp" alt="LOGO">
     </a>
   </div>
 
@@ -82,6 +84,7 @@
     </ul>
   </div>
 
+  <img src="https://kokyujene.super-hiko14.com/images/moon.webp" alt="テーマ切替" class="theme-toggle-icon header-theme">
 </header>
 
 <div class="header-icon-menu" aria-hidden="false">
@@ -94,12 +97,14 @@
 </div>
 
   <nav id="mobileMenu" class="mobile-menu" aria-hidden="true">
+    <img src="https://kokyujene.super-hiko14.com/images/icon.webp" alt="" class="mobile-logo">
     <ul>
       <li><a href="https://kokyujene.super-hiko14.com/">home</a></li>
       <li><a href="https://kokyujene.super-hiko14.com/members/">members</a></li>
       <li><a href="https://kokyujene.super-hiko14.com/rules/">rules</a></li>
       <li><a href="https://kokyujene.super-hiko14.com/news/">news</a></li> 
     </ul>
+    <img src="https://kokyujene.super-hiko14.com/images/moon.webp" alt="テーマ切替" class="theme-toggle-icon mobile-theme">
   </nav>
 
 <main>
@@ -135,13 +140,13 @@
 
 <div class="center">
 <h2 id="welcomeText" class="welcome-text">ようこそ<br>新 高級ジェネへ!</h2>
-<p id="welcomeText" class="sub-title">\-Welcome to KokyueJene!-/</p>
+<p class="sub-title">\-Welcome to KokyueJene!-/</p>
 </div>
 
 <div class="center">
 <div class="my-box juyo">
     <div class="fade-in">
-  <h2>【重要】Super Hiko14からお知らせ</h2>
+  <h2>【重要】Super&nbsp;Hiko14からお知らせ</h2>
   <p class="sub-title">\-[Important] Notice from Super Hiko14-/</p>
 </div>
 <p>高級ジェネが"実質"停止されます。詳しくはnewsをご覧ください。</p>
@@ -168,7 +173,7 @@
 <div class=" my-box fade-in">
   <h2>参加方法</h2>
   <p class="sub-title">\-How to Participate-/</p>
-  <p>参加するにはSuper Hiko14をフレンドに追加しましょう!<br>大体開いている時間:18:00-19:00~20:00-0:00</p>
+  <p>参加するにはSuper Hiko14をフレンドに追加しましょう!<br>大体開いている時間:<span class="time">18:00-19:00~20:00-0:00</span></p>
   <p class="mini-text">(??:??-??:??の間にある-はその時間の間のどこかということになるます。19時に閉じるとかではありません。??:??~??:??の~はその時間は開いているということです。紛らわしくてすみません)</p>
   <div class="fade-in"><a href="https://launch.minecraft.net/profile/Super%20Hiko14" class="my-button">XboxAccount</a></div>
 </div>
@@ -181,12 +186,12 @@
   <h2>その他のリンク</h2>
   <p class="sub-title">\-Other Links-/</p><br>
   <div class="link-buttons">
-  <div class="fade-in"><a href="https://launch.minecraft.net/profile/Super%20Hiko14" class="my-button" target="_blank">Xbox</a><br></div>
-  <div class="fade-in"><a href="https://www.youtube.com/@KokyuJene" class="my-button" target="_blank">Youtube</a><br></div>
-  <div class="fade-in"><a href="https://misskey.io/@KokyuJene" class="my-button" target="_blank">Misskey</a><br></div>
-  <div class="fade-in"><a href="https://line.me/R/ti/g2/HS6j5kY1e5" class="my-button" target="_blank">OpenChat</a><br></div>
-  <div class="fade-in"><a href="https://discord.gg/ukFH4NtDG6" class="my-button" target="_blank">Discord</a><br></div>
-  <div class="fade-in"><a href="https://potofu.me/super-hiko14" class="my-button" target="_blank">Link</a></div>
+  <div class="fade-in"><a href="https://launch.minecraft.net/profile/Super%20Hiko14" class="my-button" target="_blank">Xbox<span class="arrow"><img src="images/arrow.webp" alt=""></span></a></div>
+  <div class="fade-in"><a href="https://www.youtube.com/@KokyuJene" class="my-button" target="_blank">Youtube<span class="arrow"><img src="images/arrow.webp" alt=""></span></a></div>
+  <div class="fade-in"><a href="https://misskey.io/@KokyuJene" class="my-button" target="_blank">Misskey<span class="arrow"><img src="images/arrow.webp" alt=""></span></a></div>
+  <div class="fade-in"><a href="https://line.me/R/ti/g2/HS6j5kY1e5" class="my-button" target="_blank">OpenChat<span class="arrow"><img src="images/arrow.webp" alt=""></span></a></div>
+  <div class="fade-in"><a href="https://discord.gg/ukFH4NtDG6" class="my-button" target="_blank">Discord<span class="arrow"><img src="images/arrow.webp" alt=""></span></a></div>
+  <div class="fade-in"><a href="https://potofu.me/super-hiko14" class="my-button" target="_blank">Link<span class="arrow"><img src="images/arrow.webp" alt=""></span></a></div>
 </div>
 </div>
 </section>
@@ -207,8 +212,8 @@
     <nav class="footer-nav">
       <a href="https://super-hiko14.com/privacypolicy/">プライバシーポリシー</a>
       <a href="https://super-hiko14.com/terms/">利用規約</a>
-      <a href="https://kokyujene.super-hiko14.com/license">ライセンス</a>
-      <a href="https://kokyujene.super-hiko14.com/contact">お問い合わせ</a>
+      <a href="https://kokyujene.super-hiko14.com/license/">ライセンス</a>
+      <a href="https://kokyujene.super-hiko14.com/contact/">お問い合わせ</a>
     </nav>
   </div>
 </footer>
@@ -262,6 +267,7 @@ document.querySelectorAll('.fade-in').forEach(el => fadeInObserver.observe(el));
 
   const ANIM_DURATION = 1200;
   const WELCOME_DELAY = 300;
+  const noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function lockScroll(){ document.body.classList.add("scroll-locked"); }
   function unlockScroll(){ document.body.classList.remove("scroll-locked"); }
@@ -276,6 +282,14 @@ document.querySelectorAll('.fade-in').forEach(el => fadeInObserver.observe(el));
   }
 
   async function runHero(){
+    if (noMotion) {
+      heroWrapper.remove();
+      slotImage.style.opacity = "1";
+      welcomeText.style.opacity = "1";
+      welcomeText.style.transform = "none";
+      return;
+    }
+
     await ensureImage("images/wall_back.webp");
     lockScroll();
 
@@ -335,7 +349,7 @@ document.querySelectorAll('.fade-in').forEach(el => fadeInObserver.observe(el));
 </script>
 
 <script>
-fetch('https://script.google.com/macros/s/AKfycbwvph3wE2SDcDjqbGyh4_OonhzcmbMUvLJ7ZpGfMyXM8-f23f6_U_dASyRMnBhp9punNw/exec')
+if (document.getElementById("server-status")) fetch('https://script.google.com/macros/s/AKfycbwvph3wE2SDcDjqbGyh4_OonhzcmbMUvLJ7ZpGfMyXM8-f23f6_U_dASyRMnBhp9punNw/exec')
   .then(res => res.json())
   .then(data => {
     const statusEl = document.getElementById("server-status");
@@ -417,7 +431,8 @@ fetch("news/news.json")
         <a href="${item.link}" class="news-box">
           <div class="catego"><span class="${item.category}">» ${item.category} «</span></div>
           <div class="date">${item.date}</div>
-          <div class="news-title">${item.title}</div>
+          <div class="news-title">${wrapWords(item.title)}</div>
+          <div class="des">${item.description}</div>
         </a>
       `;
       list.appendChild(li);
