@@ -76,40 +76,44 @@ document.addEventListener("DOMContentLoaded", () => {
   spawnHiddenImage();
 
   // テーマ切り替え
-  const themeIcon = document.getElementById('theme-icon');
-  if (themeIcon) {
-    const userTheme = localStorage.getItem('theme');
-
+  const themeIcons = document.querySelectorAll('.theme-toggle-icon');
+  if (themeIcons.length) {
     function applyTheme(isDark) {
       document.documentElement.classList.toggle('dark', isDark);
-      themeIcon.src = isDark 
-        ? 'https://kokyujene.super-hiko14.com/images/sun.webp' 
-        : 'https://kokyujene.super-hiko14.com/images/moon.webp';
+      themeIcons.forEach(icon => {
+        icon.src = isDark 
+          ? 'https://kokyujene.super-hiko14.com/images/sun.webp' 
+          : 'https://kokyujene.super-hiko14.com/images/moon.webp';
+      });
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
     }
 
-    if (userTheme === 'dark') {
-      applyTheme(true);
-    } else {
-      applyTheme(false);
-    }
+    applyTheme(localStorage.getItem('theme') === 'dark');
 
     // クリックで切り替え
-    themeIcon.addEventListener('click', () => {
-      const isNowDark = !document.documentElement.classList.contains('dark');
-      applyTheme(isNowDark);
-    });
-
-    // キーボードでも切り替えられるように
-    themeIcon.setAttribute('role', 'button');
-    themeIcon.setAttribute('tabindex', '0');
-    themeIcon.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        themeIcon.click();
-      }
+    themeIcons.forEach(icon => {
+      icon.setAttribute('role', 'button');
+      icon.setAttribute('tabindex', '0');
+      icon.addEventListener('click', () => {
+        applyTheme(!document.documentElement.classList.contains('dark'));
+      });
+      icon.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          icon.click();
+        }
+      });
     });
   }
+
+  // 今いるページ
+  document.querySelectorAll('.list a, .mobile-menu a, .body-header a').forEach(a => {
+    const path = new URL(a.href).pathname;
+    if (path === '/' ? location.pathname === '/' : location.pathname.startsWith(path)) {
+      a.classList.add('now');
+      a.setAttribute('aria-current', 'page');
+    }
+  });
 
   // モバイルメニュー
   const menuIcon = document.querySelector(".menu-icon");
@@ -151,12 +155,75 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 拡大した画像をEscでも閉じる
+  // 画像の拡大
   const imgOverlay = document.getElementById("imgOverlay");
-  if (imgOverlay) {
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") imgOverlay.style.display = "none";
+  const newsImgs = [...document.querySelectorAll(".news-img")];
+  if (imgOverlay && newsImgs.length) {
+    const overlayImg = document.getElementById("overlayImg");
+    const nav = document.createElement("div");
+    nav.className = "overlay-nav";
+    nav.innerHTML = '<button type="button" aria-label="前の画像">«</button><span></span><button type="button" aria-label="次の画像">»</button>';
+    let now = 0;
+
+    function showImg(n) {
+      now = (n + newsImgs.length) % newsImgs.length;
+      overlayImg.src = newsImgs[now].src;
+      nav.querySelector("span").textContent = `${now + 1} / ${newsImgs.length}`;
+    }
+
+    if (newsImgs.length > 1) imgOverlay.appendChild(nav);
+    nav.firstChild.addEventListener("click", () => showImg(now - 1));
+    nav.lastChild.addEventListener("click", () => showImg(now + 1));
+
+    newsImgs.forEach((img, i) => {
+      img.setAttribute("role", "button");
+      img.setAttribute("tabindex", "0");
+      img.addEventListener("click", () => {
+        imgOverlay.classList.remove("big-img");
+        showImg(i);
+      });
+      img.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") img.click();
+      });
     });
+
+    overlayImg.addEventListener("click", () => {
+      imgOverlay.classList.toggle("big-img");
+    });
+
+    document.getElementById("closeOverlay").addEventListener("click", () => {
+      imgOverlay.classList.remove("big-img");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!imgOverlay.style.display || imgOverlay.style.display === "none") return;
+      if (e.key === "ArrowLeft") showImg(now - 1);
+      if (e.key === "ArrowRight") showImg(now + 1);
+      if (e.key === "Escape") {
+        imgOverlay.classList.remove("big-img");
+        imgOverlay.style.display = "none";
+      }
+    });
+  }
+
+  // 記事の日付と前後の記事
+  const newsNav = document.querySelector(".news-nav");
+  if (newsNav) {
+    fetch("/news/news.json")
+      .then(res => res.json())
+      .then(data => {
+        const i = data.findIndex(item => location.pathname.includes(item.link));
+        if (i === -1) return;
+
+        const info = document.querySelector(".news-info");
+        if (info) info.innerHTML = `<span>${data[i].date}</span><span class="${data[i].category}">» ${data[i].category} «</span>`;
+
+        const link = (item, name, text) => item
+          ? `<a href="${item.link}/" class="${name}"><span>${text}</span>${wrapWords(item.title.replace(" | NEWS", ""))}</a>`
+          : "";
+        newsNav.innerHTML = link(data[i - 1], "prev", "« 前の記事") + link(data[i + 1], "next", "次の記事 »");
+      })
+      .catch(err => console.error("ニュース取得エラー:", err));
   }
 
   // ヘッダーの表示/非表示
@@ -185,6 +252,12 @@ document.addEventListener("DOMContentLoaded", () => {
     headerObserver.observe(target);
   }
 
+  if (header) {
+    const shrinkHeader = () => header.classList.toggle('small', window.scrollY > 80);
+    window.addEventListener('scroll', shrinkHeader, { passive: true });
+    shrinkHeader();
+  }
+
   // フェードインアニメーション
   const fadeInObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -197,6 +270,29 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.querySelectorAll('.fade-in').forEach(el => fadeInObserver.observe(el));
+});
+
+// 題名の改行
+function wrapWords(text) {
+  if (!window.Intl || !Intl.Segmenter) return text;
+  const words = [];
+  for (const { segment } of new Intl.Segmenter('ja', { granularity: 'word' }).segment(text)) {
+    const last = words.length - 1;
+    if (last >= 0 && (/^[ぁ-んー!?！？。、,.･・」』】)”"™~～〟\u00a0]+$/.test(segment) || /[「『【(“〝\u00a0]$/.test(words[last]))) words[last] += segment;
+    else words.push(segment);
+  }
+  return words.join('<wbr>').replace(/™/g, '&#8288;™');
+}
+
+document.querySelectorAll('main h1, main h2, .my-box > button').forEach(el => {
+  const texts = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (texts.nextNode()) if (texts.currentNode.data.trim()) nodes.push(texts.currentNode);
+  nodes.forEach(node => {
+    const box = document.createElement('template');
+    box.innerHTML = wrapWords(node.data.replace(/&/g, '&amp;').replace(/</g, '&lt;'));
+    node.replaceWith(box.content);
+  });
 });
 
 // 戻るボタン機能(グローバルスコープに配置)

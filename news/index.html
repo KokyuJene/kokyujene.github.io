@@ -22,7 +22,6 @@
   <meta name="twitter:description" content="Super Hiko14がホストを運営するマインクラフト統合版サーバー『新 高級ジェネ』の公式サイト! 高級ジェネの運営メンバーやルールなどが記述されているページもあり、最新情報をお届けするニュースや、お問い合わせページ、Youtube、X、オープンチャット、Discordなどのリンクも記載!">
   <meta name="twitter:image" content="https://kokyujene.super-hiko14.com/ogp.webp">
 
-<!-- ダークテーマのちらつき防止 -->
   <script>if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');</script>
 
 <!-- ico, etc... -->
@@ -64,6 +63,7 @@
     </ul>
   </div>
 
+  <img src="https://kokyujene.super-hiko14.com/images/moon.webp" alt="テーマ切替" class="theme-toggle-icon header-theme">
 </header>
 
 <div class="header-icon-menu" aria-hidden="false">
@@ -76,12 +76,14 @@
 </div>
 
   <nav id="mobileMenu" class="mobile-menu" aria-hidden="true">
+    <img src="https://kokyujene.super-hiko14.com/images/icon.webp" alt="" class="mobile-logo">
     <ul>
       <li><a href="https://kokyujene.super-hiko14.com/">home</a></li>
       <li><a href="https://kokyujene.super-hiko14.com/members/">members</a></li>
       <li><a href="https://kokyujene.super-hiko14.com/rules/">rules</a></li>
       <li><a href="https://kokyujene.super-hiko14.com/news/">news</a></li> 
     </ul>
+    <img src="https://kokyujene.super-hiko14.com/images/moon.webp" alt="テーマ切替" class="theme-toggle-icon mobile-theme">
   </nav>
 
 <main>
@@ -96,8 +98,8 @@
 </div>
 </div>
 
-    <div class="news-controls" aria-hidden="false">
-      <div>
+    <div class="news-controls">
+      <div class="filters">
         <button data-filter="all" class="active">すべて</button>
         <button data-filter="緊急">緊急</button>
         <button data-filter="特大お知らせ">特大お知らせ</button>
@@ -222,7 +224,7 @@ function renderNews() {
       <a href="${item.link}" class="news-box">
         <div class="catego"><span class="${item.category}">» ${item.category} «</span></div>
         <div class="date">${item.date}</div>
-        <div class="news-title">${item.title}</div>
+        <div class="news-title">${wrapWords(item.title)}</div>
         <div class="des">${item.description}</div>
       </a>
     `;

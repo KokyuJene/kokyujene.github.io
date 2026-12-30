@@ -22,7 +22,6 @@
   <meta name="twitter:description" content="Super Hiko14がホストを運営するマインクラフト統合版サーバー『新 高級ジェネ』の公式サイト! 高級ジェネの運営メンバーやルールなどが記述されているページもあり、最新情報をお届けするニュースや、お問い合わせページ、Youtube、X、オープンチャット、Discordなどのリンクも記載!">
   <meta name="twitter:image" content="https://kokyujene.super-hiko14.com/ogp.webp">
 
-<!-- ダークテーマのちらつき防止 -->
   <script>if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');</script>
 
 <!-- ico, etc... -->
@@ -83,14 +82,16 @@
 .me-box {
     padding: 20px;
     margin: 20px auto;
-    background-color: #fdf0d7;
-    border-radius: 16px;
+    background-color: #fff1d6;
+    border-radius: 24px;
     text-align: center;
-    width: 650px;
+    width: calc(100% - 24px);
+    max-width: 690px;
+    box-sizing: border-box;
 }
 
 .dark .me-box {
-    background-color: #2c2215;
+    background-color: #130f08;
 }
 
 .big {
@@ -100,10 +101,6 @@
 }
 
 @media (max-width: 768px) {
-    .me-box {
-        width: 500px;
-    }
-
     .big {
       font-size: 160%;
     }
@@ -117,10 +114,6 @@
 }
 
 @media screen and (max-width: 580px) {
-    .me-box {
-        width: 300px;
-    }
-
     .big {
       font-size: 120%;
     }
@@ -150,6 +143,7 @@
     </ul>
   </div>
 
+  <img src="https://kokyujene.super-hiko14.com/images/moon.webp" alt="テーマ切替" class="theme-toggle-icon header-theme">
 </header>
 
 <div class="header-icon-menu" aria-hidden="false">
@@ -162,12 +156,14 @@
 </div>
 
   <nav id="mobileMenu" class="mobile-menu" aria-hidden="true">
+    <img src="https://kokyujene.super-hiko14.com/images/icon.webp" alt="" class="mobile-logo">
     <ul>
       <li><a href="https://kokyujene.super-hiko14.com/">home</a></li>
       <li><a href="https://kokyujene.super-hiko14.com/members/">members</a></li>
       <li><a href="https://kokyujene.super-hiko14.com/rules/">rules</a></li>
       <li><a href="https://kokyujene.super-hiko14.com/news/">news</a></li> 
     </ul>
+    <img src="https://kokyujene.super-hiko14.com/images/moon.webp" alt="テーマ切替" class="theme-toggle-icon mobile-theme">
   </nav>
 
 <main>
@@ -190,7 +186,7 @@
 </div>
 
 <div class="center">
-  <a onclick="goBack()" class="my-button" style="cursor:pointer">戻る</a><br>
+  <a href="https://kokyujene.super-hiko14.com/members/" onclick="goBack(); return false" class="my-button">戻る</a><br>
 </div>
 
 </main>
