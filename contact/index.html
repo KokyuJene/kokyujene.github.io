@@ -42,6 +42,7 @@
 
 <!-- レガシー互換 -->
   <link rel="shortcut icon" href="https://kokyujene.super-hiko14.com/favicon.ico">
+  <script src="https://www.google.com/recaptcha/api.js?render=6LfsiZgsAAAAANQMq3doqNAMje_TpSltoO4JiI9T" async defer></script>
 </head>
 
 <style>
@@ -87,10 +88,359 @@ b {
   font-size: 125%;
 }
 
-.google-form-wrapper {
+.contact-area {
+  position: relative;
+  z-index: 3;
+  width: calc(100% - 24px);
   max-width: 800px;
-  margin: 0 auto;
-  padding: 10px;
+  margin: -190px auto 28px;
+}
+
+.ways {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.way {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 0;
+  border-radius: 24px;
+  background: #fff1d6;
+  color: #351a00;
+  font-family: inherit;
+  text-align: left;
+  box-shadow: 0 6px 0 #e0b465;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.way:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 #e0b465;
+}
+
+.way.now,
+.way:active {
+  background: #ffbb32;
+  transform: translateY(6px);
+  box-shadow: 0 0 0 #e0b465;
+}
+
+.way svg {
+  flex: none;
+  width: 48px;
+  height: 48px;
+}
+
+.way strong {
+  display: block;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.way span span {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  opacity: 0.75;
+}
+
+.dark .way {
+  background: #1c1509;
+  color: #fff8eb;
+  box-shadow: 0 6px 0 #060401;
+}
+
+.dark .way.now,
+.dark .way:active {
+  background: #81580b;
+  box-shadow: none;
+}
+
+.way-box {
+  margin-top: 26px;
+  padding: 30px 28px 34px;
+  border-radius: 24px;
+  background: #fff1d6;
+  text-align: center;
+}
+
+.dark .way-box {
+  background: #130f08;
+}
+
+.way-box[hidden] {
+  display: none;
+}
+
+.way-box h2 {
+  margin: 0;
+  font-size: 30px;
+}
+
+.way-box p {
+  margin: 14px 0 0;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.contact-form,
+.toast {
+  max-width: 560px;
+  margin: 26px auto 0;
+  text-align: left;
+}
+
+.contact-form[hidden],
+.toast[hidden] {
+  display: none;
+}
+
+.item {
+  position: relative;
+  min-height: 72px;
+  margin-bottom: 22px;
+  padding-left: 88px;
+}
+
+.item > svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 72px;
+  height: 72px;
+  padding: 12px;
+  background: #f3dcb0;
+  border: 4px solid;
+  border-color: #c99a4b #fffaf0 #fffaf0 #c99a4b;
+  transition: background-color 0.15s;
+}
+
+.item.ok > svg {
+  background: #ffbb32;
+  animation: pop 0.2s;
+}
+
+@keyframes pop {
+  50% { transform: scale(1.12); }
+}
+
+.item label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.item input,
+.item textarea {
+  box-sizing: border-box;
+  width: 100%;
+  height: 52px;
+  margin: 0;
+  padding: 0 14px;
+  border: 4px solid #c99a4b;
+  border-radius: 0;
+  background: #fffaf0;
+  color: #351a00;
+  font-family: inherit;
+  font-size: 18px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.item textarea {
+  display: block;
+  height: auto;
+  min-height: 210px;
+  padding: 12px 14px;
+  line-height: 1.8;
+  resize: none;
+  overflow: hidden;
+}
+
+.item input:focus,
+.item textarea:focus {
+  outline: none;
+  border-color: #ffaa00;
+}
+
+.item [aria-invalid="true"] {
+  border-color: #e0533f;
+}
+
+.item .err {
+  display: block;
+  margin-top: 4px;
+  color: #c23a26;
+  font-size: 14px;
+}
+
+.item .err:empty {
+  display: none;
+}
+
+.item .count {
+  display: block;
+  font-size: 13px;
+  text-align: right;
+  opacity: 0.6;
+}
+
+.dark .item > svg {
+  background: #2b1f0b;
+  border-color: #060401 #5a4016 #5a4016 #060401;
+}
+
+.dark .item.ok > svg {
+  background: #81580b;
+}
+
+.dark .item input,
+.dark .item textarea {
+  background: #080501;
+  border-color: #5a4016;
+  color: #fff8eb;
+}
+
+.dark .item input:focus,
+.dark .item textarea:focus {
+  border-color: #ffaa00;
+}
+
+.dark .item .err {
+  color: #ff8d7a;
+}
+
+.exp {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: #5a3410;
+}
+
+.exp i {
+  height: 10px;
+  background: #8a5a26;
+  transition: background-color 0.2s;
+}
+
+.exp i.on {
+  background: #ffbb32;
+}
+
+.dark .exp {
+  background: #2b1f0b;
+}
+
+.dark .exp i:not(.on) {
+  background: #4d3300;
+}
+
+.send-area {
+  text-align: center;
+}
+
+.send-area .my-button {
+  min-width: 220px;
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.send-area .my-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.send-area .status {
+  color: #c23a26;
+}
+
+.send-area .status:empty {
+  display: none;
+}
+
+.dark .send-area .status {
+  color: #ff8d7a;
+}
+
+.send-area .fine {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.send-area .fine a {
+  text-decoration: underline;
+}
+
+.toast {
+  position: relative;
+  padding: 22px 20px 26px 102px;
+  border: 4px solid #ffaa00;
+  background: #2b1c08;
+  color: #fff8eb;
+  outline: none;
+  animation: slide 0.35s ease-out;
+}
+
+@keyframes slide {
+  from { opacity: 0; transform: translateX(60px); }
+}
+
+.toast svg {
+  position: absolute;
+  top: 24px;
+  left: 20px;
+  width: 64px;
+  height: 64px;
+}
+
+.toast strong {
+  display: block;
+  color: #ffd35c;
+  font-size: 22px;
+}
+
+.way-box .toast p {
+  margin: 4px 0 0;
+  font-size: 15px;
+}
+
+.toast .my-button {
+  margin: 16px 0 0;
+}
+
+.grecaptcha-badge {
+  bottom: 150px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item.ok > svg,
+  .toast { animation: none; }
+}
+
+.way-box .address {
+  margin-top: 22px;
+  padding: 18px 14px;
+  background: #f3dcb0;
+  border: 4px solid;
+  border-color: #c99a4b #fffaf0 #fffaf0 #c99a4b;
+  color: #351a00;
+  font-size: clamp(16px, 4.6vw, 24px);
+  overflow-wrap: anywhere;
+}
+
+.dark .way-box .address {
+  background: #2b1f0b;
+  border-color: #060401 #5a4016 #5a4016 #060401;
+  color: #fff8eb;
 }
 
 @media (max-width: 768px) {
@@ -122,6 +472,65 @@ b {
     .top-wall-contact {
         padding-bottom: 220px;
         background-position: center center;
+    }
+
+    .contact-area {
+        margin-top: -170px;
+    }
+
+    .ways {
+        gap: 10px;
+    }
+
+    .way {
+        flex-direction: column;
+        gap: 8px;
+        padding: 16px 8px 14px;
+        text-align: center;
+    }
+
+    .way strong {
+        font-size: 18px;
+    }
+
+    .way span span {
+        font-size: 13px;
+    }
+
+    .way-box {
+        padding: 26px 12px 28px;
+    }
+
+    .way-box h2 {
+        font-size: 24px;
+    }
+
+    .contact-form {
+        margin-top: 20px;
+    }
+
+    .item {
+        padding-left: 68px;
+    }
+
+    .item > svg {
+        width: 56px;
+        height: 56px;
+        padding: 6px;
+    }
+
+    .item label {
+        font-size: 16px;
+    }
+
+    .item.long {
+        padding: 66px 0 0;
+    }
+
+    .item.long > label {
+        position: absolute;
+        top: 16px;
+        left: 68px;
     }
 }
 </style>
@@ -179,21 +588,72 @@ b {
 </div>
 </div>
 
-<div class="center">
+<div class="contact-area">
+  <div class="ways">
+    <button type="button" class="way now" data-way="form" aria-pressed="true">
+      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#5a3410" d="M2 1h12v1H2zM1 2h1v1H1zM14 2h1v1H14zM1 3h1v1H1zM14 3h1v1H14zM1 4h1v1H1zM14 4h1v1H14zM1 5h1v1H1zM14 5h1v1H14zM1 6h1v1H1zM14 6h1v1H14zM1 7h1v1H1zM14 7h1v1H14zM1 8h1v1H1zM14 8h1v1H14zM1 9h1v1H1zM14 9h1v1H14zM1 10h14v1H1zM1 11h1v1H1zM14 11h1v1H14zM1 12h1v1H1zM14 12h1v1H14zM2 13h12v1H2z"/><path fill="#ffaa00" d="M2 2h12v1H2zM2 3h1v1H2zM4 3h9v1H4zM2 4h3v1H2zM11 4h3v1H11zM2 5h3v1H2zM11 5h3v1H11zM2 6h3v1H2zM11 6h3v1H11zM2 7h12v1H2zM2 8h1v1H2zM4 8h9v1H4zM2 9h12v1H2z"/><path fill="#cf8500" d="M3 3h1v1H3zM13 3h1v1H13zM3 8h1v1H3zM13 8h1v1H13z"/><path fill="#fffaf0" d="M5 4h6v1H5zM5 5h1v1H5zM10 5h1v1H10zM5 6h6v1H5zM2 11h12v1H2z"/><path fill="#d9bd8c" d="M6 5h4v1H6zM2 12h12v1H2z"/></svg>
+      <span><strong>フォーム</strong><span>この場で書いて送る</span></span>
+    </button>
+    <button type="button" class="way" data-way="mail" aria-pressed="false">
+      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#5a3410" d="M0 2h16v1H0zM0 3h1v1H0zM15 3h1v1H15zM0 4h1v1H0zM15 4h1v1H15zM0 5h1v1H0zM15 5h1v1H15zM0 6h1v1H0zM15 6h1v1H15zM0 7h1v1H0zM15 7h1v1H15zM0 8h1v1H0zM15 8h1v1H15zM0 9h1v1H0zM15 9h1v1H15zM0 10h1v1H0zM15 10h1v1H15zM0 11h1v1H0zM15 11h1v1H15zM0 12h16v1H0z"/><path fill="#fffaf0" d="M1 3h14v1H1zM3 4h10v1H3zM1 5h2v1H1zM5 5h6v1H5zM13 5h2v1H13zM1 6h4v1H1zM7 6h2v1H7zM11 6h4v1H11zM1 7h6v1H1zM9 7h6v1H9zM1 8h6v1H1zM9 8h6v1H9zM1 9h14v1H1zM1 10h14v1H1zM1 11h14v1H1z"/><path fill="#d9bd8c" d="M1 4h2v1H1zM13 4h2v1H13zM3 5h2v1H3zM11 5h2v1H11zM5 6h2v1H5zM9 6h2v1H9z"/><path fill="#ffaa00" d="M7 7h2v1H7zM7 8h2v1H7z"/></svg>
+      <span><strong>メール</strong><span>メールアプリから送る</span></span>
+    </button>
+  </div>
 
-    <!-- Googleフォーム埋め込み -->
-    <div class="google-contact">
-    <div class="google-form-wrapper">
-      <iframe title="お問い合わせフォーム" src="https://docs.google.com/forms/d/e/1FAIpQLScfUrPKC_zNraZR3FKNBgv8RNNilQs1sFwsAouC59C3-msRBg/viewform?embedded=true" 
-              width="100%" height="800" frameborder="0" marginheight="0" marginwidth="0">
-        読み込んでいます…
-      </iframe>
-    </div>
-    </div>
+  <div class="way-box" id="way-form">
+    <h2>フォームで送る</h2>
+    <p>高級ジェネに関することだけ送ってください。<br>パスワードや電話番号は書かないでください。</p>
 
-    <!-- メール直送の案内 -->
-    <div class="contact-mail">
-      <p>または、直接メールで: <a href="mailto:kokyujene.contact@gmail.com">kokyujene.contact@gmail.com</a></p>
+    <form class="contact-form" id="contactForm" novalidate>
+      <div class="item">
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#5a3410" d="M0 2h16v1H0zM0 3h1v1H0zM15 3h1v1H15zM0 4h1v1H0zM15 4h1v1H15zM0 5h1v1H0zM15 5h1v1H15zM0 6h1v1H0zM15 6h1v1H15zM0 7h1v1H0zM15 7h1v1H15zM0 8h1v1H0zM15 8h1v1H15zM0 9h1v1H0zM15 9h1v1H15zM0 10h1v1H0zM15 10h1v1H15zM0 11h1v1H0zM15 11h1v1H15zM0 12h16v1H0z"/><path fill="#fffaf0" d="M1 3h14v1H1zM3 4h10v1H3zM1 5h2v1H1zM5 5h6v1H5zM13 5h2v1H13zM1 6h4v1H1zM7 6h2v1H7zM11 6h4v1H11zM1 7h6v1H1zM9 7h6v1H9zM1 8h6v1H1zM9 8h6v1H9zM1 9h14v1H1zM1 10h14v1H1zM1 11h14v1H1z"/><path fill="#d9bd8c" d="M1 4h2v1H1zM13 4h2v1H13zM3 5h2v1H3zM11 5h2v1H11zM5 6h2v1H5zM9 6h2v1H9z"/><path fill="#ffaa00" d="M7 7h2v1H7zM7 8h2v1H7z"/></svg>
+        <label for="email">お返事用のメールアドレス</label>
+        <input type="email" id="email" autocomplete="email" placeholder="your@example.com" aria-describedby="emailError">
+        <span class="err" id="emailError"></span>
+      </div>
+      <div class="item">
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#5a3410" d="M5 3h11v1H5zM4 4h1v1H4zM15 4h1v1H15zM3 5h1v1H3zM15 5h1v1H15zM2 6h1v1H2zM15 6h1v1H15zM1 7h1v1H1zM15 7h1v1H15zM1 8h1v1H1zM15 8h1v1H15zM2 9h1v1H2zM15 9h1v1H15zM3 10h1v1H3zM15 10h1v1H15zM4 11h1v1H4zM15 11h1v1H15zM5 12h11v1H5z"/><path fill="#fffaf0" d="M5 4h10v1H5zM4 5h11v1H4zM3 6h5v1H3zM14 6h1v1H14zM2 7h2v1H2zM6 7h9v1H6zM2 8h2v1H2zM6 8h2v1H6zM12 8h3v1H12zM3 9h12v1H3zM4 10h11v1H4zM5 11h10v1H5z"/><path fill="#d9bd8c" d="M8 6h6v1H8zM8 8h4v1H8z"/><path fill="#ffaa00" d="M4 7h2v1H4zM4 8h2v1H4z"/></svg>
+        <label for="name">お名前(マイクラのユーザー名)</label>
+        <input type="text" id="name" autocomplete="nickname" autocapitalize="off" spellcheck="false" placeholder="Super Hiko14" aria-describedby="nameError">
+        <span class="err" id="nameError"></span>
+      </div>
+      <div class="item long">
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#5a3410" d="M2 1h12v1H2zM1 2h1v1H1zM14 2h1v1H14zM1 3h1v1H1zM14 3h1v1H14zM1 4h1v1H1zM14 4h1v1H14zM1 5h1v1H1zM14 5h1v1H14zM1 6h1v1H1zM14 6h1v1H14zM1 7h1v1H1zM14 7h1v1H14zM1 8h1v1H1zM14 8h1v1H14zM1 9h1v1H1zM14 9h1v1H14zM1 10h14v1H1zM1 11h1v1H1zM14 11h1v1H14zM1 12h1v1H1zM14 12h1v1H14zM2 13h12v1H2z"/><path fill="#ffaa00" d="M2 2h12v1H2zM2 3h1v1H2zM4 3h9v1H4zM2 4h3v1H2zM11 4h3v1H11zM2 5h3v1H2zM11 5h3v1H11zM2 6h3v1H2zM11 6h3v1H11zM2 7h12v1H2zM2 8h1v1H2zM4 8h9v1H4zM2 9h12v1H2z"/><path fill="#cf8500" d="M3 3h1v1H3zM13 3h1v1H13zM3 8h1v1H3zM13 8h1v1H13z"/><path fill="#fffaf0" d="M5 4h6v1H5zM5 5h1v1H5zM10 5h1v1H10zM5 6h6v1H5zM2 11h12v1H2z"/><path fill="#d9bd8c" d="M6 5h4v1H6zM2 12h12v1H2z"/></svg>
+        <label for="message">お問い合わせ内容</label>
+        <textarea id="message" rows="6" maxlength="5000" aria-describedby="messageError"></textarea>
+        <span class="err" id="messageError"></span>
+        <span class="count" id="count">0 / 5000</span>
+      </div>
+
+      <div class="exp" id="exp" aria-hidden="true"><i></i><i></i><i></i></div>
+
+      <div class="send-area">
+        <button type="submit" class="my-button" id="sendButton">送信する</button>
+        <p class="status" id="formStatus" role="status" aria-live="polite"></p>
+        <p class="fine">送信すると、<a href="https://super-hiko14.com/privacypolicy/" target="_blank" rel="noopener">プライバシーポリシー</a>に同意したものとします。</p>
+        <p class="fine">This site is protected by reCAPTCHA and the Google
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and
+          <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms of Service</a> apply.</p>
+      </div>
+    </form>
+
+    <div class="toast" id="toast" tabindex="-1" hidden>
+      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#5a3410" d="M2 1h12v1H2zM1 2h1v1H1zM14 2h1v1H14zM1 3h1v1H1zM14 3h1v1H14zM1 4h1v1H1zM14 4h1v1H14zM1 5h1v1H1zM14 5h1v1H14zM1 6h1v1H1zM14 6h1v1H14zM1 7h1v1H1zM14 7h1v1H14zM1 8h1v1H1zM14 8h1v1H14zM1 9h1v1H1zM14 9h1v1H14zM1 10h14v1H1zM1 11h1v1H1zM14 11h1v1H14zM1 12h1v1H1zM14 12h1v1H14zM2 13h12v1H2z"/><path fill="#ffaa00" d="M2 2h12v1H2zM2 3h1v1H2zM4 3h9v1H4zM2 4h3v1H2zM11 4h3v1H11zM2 5h3v1H2zM11 5h3v1H11zM2 6h3v1H2zM11 6h3v1H11zM2 7h12v1H2zM2 8h1v1H2zM4 8h9v1H4zM2 9h12v1H2z"/><path fill="#cf8500" d="M3 3h1v1H3zM13 3h1v1H13zM3 8h1v1H3zM13 8h1v1H13z"/><path fill="#fffaf0" d="M5 4h6v1H5zM5 5h1v1H5zM10 5h1v1H10zM5 6h6v1H5zM2 11h12v1H2z"/><path fill="#d9bd8c" d="M6 5h4v1H6zM2 12h12v1H2z"/></svg>
+      <strong>送信しました!</strong>
+      <p>送ってくれてありがとうございます。お返事が必要な内容には、メールでご連絡します。</p>
+      <button type="button" class="my-button" id="again">もう1件書く</button>
+    </div>
+  </div>
+
+  <!-- メール直送の案内 -->
+  <div class="way-box" id="way-mail" hidden>
+    <h2>メールで送る</h2>
+    <p class="address" id="address">kokyujene.contact@gmail.com</p>
+    <p>マイクラのユーザー名もいっしょに書いてください。<br>パスワードや電話番号は書かないでください。</p>
+    <p>
+      <a href="mailto:kokyujene.contact@gmail.com" class="my-button">メールを書く</a>
+      <button type="button" class="my-button" id="copyAddress">アドレスをコピー</button>
+    </p>
   </div>
 </div>
 
@@ -263,6 +723,110 @@ document.addEventListener("DOMContentLoaded", () => {
       closeMenu();
     }
   });
+});
+
+const ways = document.querySelectorAll(".way");
+ways.forEach(button => {
+  button.addEventListener("click", () => {
+    ways.forEach(way => {
+      const now = way === button;
+      way.classList.toggle("now", now);
+      way.setAttribute("aria-pressed", now);
+      document.getElementById("way-" + way.dataset.way).hidden = !now;
+    });
+  });
+});
+
+const API = "https://sub.super-hiko14.com/api/contact";
+const SITE_KEY = "6LfsiZgsAAAAANQMq3doqNAMje_TpSltoO4JiI9T";
+
+const form = document.getElementById("contactForm");
+const email = document.getElementById("email");
+const nameInput = document.getElementById("name");
+const message = document.getElementById("message");
+const formStatus = document.getElementById("formStatus");
+const sendButton = document.getElementById("sendButton");
+const toast = document.getElementById("toast");
+const okEmail = () => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+
+function setError(input, text) {
+  document.getElementById(input.id + "Error").textContent = text;
+  input.setAttribute("aria-invalid", text ? "true" : "false");
+}
+
+function update() {
+  const ok = [okEmail(), nameInput.value.trim(), message.value.trim()];
+  [email, nameInput, message].forEach((input, i) => {
+    input.parentNode.classList.toggle("ok", !!ok[i]);
+    if (ok[i]) setError(input, "");
+  });
+  const n = ok.filter(Boolean).length;
+  document.querySelectorAll("#exp i").forEach((bar, i) => bar.classList.toggle("on", i < n));
+  document.getElementById("count").textContent = `${message.value.length} / 5000`;
+  message.style.height = "auto";
+  message.style.height = message.scrollHeight + 8 + "px";
+}
+
+function validate() {
+  setError(email, okEmail() ? "" : email.value.trim() ? "メールアドレスの形を確かめてください" : "メールアドレスを入力してください");
+  setError(nameInput, nameInput.value.trim() ? "" : "ユーザー名を入力してください");
+  setError(message, message.value.trim() ? "" : "お問い合わせ内容を入力してください");
+  const first = form.querySelector('[aria-invalid="true"]');
+  if (first) first.focus();
+  return !first;
+}
+
+form.addEventListener("input", update);
+window.addEventListener("resize", update);
+update();
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  formStatus.textContent = "";
+  if (!validate()) return;
+  sendButton.disabled = true;
+  sendButton.textContent = "送信中...";
+  try {
+    if (!window.grecaptcha) throw new Error("recaptcha");
+    await new Promise(resolve => grecaptcha.ready(resolve));
+    const recaptchaToken = await grecaptcha.execute(SITE_KEY, { action: "contact" });
+    const res = await fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ service: "kokyujene", email: email.value.trim(), name: nameInput.value.trim(), message: message.value.trim(), recaptchaToken })
+    });
+    if (res.ok) {
+      message.value = "";
+      update();
+      form.hidden = true;
+      toast.hidden = false;
+      toast.focus({ preventScroll: true });
+      toast.scrollIntoView({ block: "center" });
+    } else {
+      const data = await res.json().catch(() => ({}));
+      formStatus.textContent = data.message || "送信に失敗しました。もう一度お試しください。";
+    }
+  } catch (err) {
+    formStatus.textContent = "送れませんでした。もう一度試すか、上の「メール」から送ってください。";
+  } finally {
+    sendButton.disabled = false;
+    sendButton.textContent = "送信する";
+  }
+});
+
+document.getElementById("again").addEventListener("click", () => {
+  toast.hidden = true;
+  form.hidden = false;
+  update();
+  message.focus();
+});
+
+const copyAddress = document.getElementById("copyAddress");
+copyAddress.addEventListener("click", () => {
+  navigator.clipboard.writeText(document.getElementById("address").textContent)
+    .then(() => { copyAddress.textContent = "コピーしました"; })
+    .catch(() => { copyAddress.textContent = "コピーできませんでした"; })
+    .finally(() => setTimeout(() => { copyAddress.textContent = "アドレスをコピー"; }, 2000));
 });
 </script>
 
