@@ -626,7 +626,7 @@ b {
         <label for="message">お問い合わせ内容</label>
         <textarea id="message" rows="6" maxlength="5000" aria-describedby="messageError"></textarea>
         <span class="err" id="messageError"></span>
-        <span class="count" id="count">0 / 5000</span>
+        <span class="count" id="messageCount">0 / 5000</span>
       </div>
 
       <div class="exp" id="exp" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -766,7 +766,7 @@ function update() {
   });
   const n = ok.filter(Boolean).length;
   document.querySelectorAll("#exp i").forEach((bar, i) => bar.classList.toggle("on", i < n));
-  document.getElementById("count").textContent = `${message.value.length} / 5000`;
+  document.getElementById("messageCount").textContent = `${message.value.length} / 5000`;
   message.style.height = "auto";
   message.style.height = message.scrollHeight + 8 + "px";
 }
